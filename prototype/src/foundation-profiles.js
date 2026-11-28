@@ -6,6 +6,7 @@ import performerLipAnchors from './performer-lip-anchors.json' with {type:'json'
 import {REPRESENTATIVE_PROFILES} from './representative-batch.js';
 import {appearanceColorSupport} from './appearance-color-policy.js';
 import {publishedRuleBodies} from './rule-body-data.js';
+import referenceOutfitBuild from '../public/assets/female-reference-outfit-v1/build-receipt.json' with {type:'json'};
 import layerOutfits from '../public/assets/m2-vest-layer-fit-v1/profiles.json' with {type:'json'};
 
 // Body type is an asset/fit identity, not the streamer's gender or personality.
@@ -20,11 +21,11 @@ export const FOUNDATION_PROFILES = {
     manifestUrl: "/assets/m1/equipment.json",
     additionalEquipmentManifests: [
       {url:'/assets/garment-basecolor-release-v1/female/equipment.json',sha256:'8a9c814ec42f968982940952423d62d29ae411c1ac9db39eafe6610ddb5f6dc7'},
-      {url:'/assets/female-reference-outfit-v1/equipment.json',sha256:'0f41bb579235225206e13e8c9ff311f254856ac1a495da01c0d76dc6ea1f510b'},
+      referenceOutfitBuild.manifest,
     ],
     additionalBodyCoverage: [
       {role:'topFar',descriptor:{url:'/assets/garment-basecolor-release-v1/female/body-coverage.json',sha256:'fab2830ae2a47d79f19a265bdec60431b6fbc5f67916004215651e355a147c36'}},
-      {role:'referenceOuter',descriptor:{url:'/assets/female-reference-outfit-v1/outer-body-coverage.json',sha256:'8bf14b97fa3ad541911523377912e31b3deb99c857ecb5c77eb2f6db00024035'}},
+      {role:'referenceOuter',descriptor:referenceOutfitBuild.coverage},
     ],
     forearmCollision: { url: "/assets/forearm-collision-v2/female.json", sha256: "b2ef32aa1566b6ef4b2b3796649cd732602da9788898264fff15dcb7afd4103e" },
     source: "Base_Female / reconstructed Blender source",
